@@ -35,16 +35,26 @@ def home():
 
 
 # Add a new task
+
 @app.route("/add-task", methods=["POST"])
 def add_task():
     title = request.form.get("title", "").strip()
+    priority = request.form.get("priority", "Medium")
+
+    if priority not in ["Low", "Medium", "High"]:
+        priority = "Medium"
 
     if title:
-        new_task = Task(title=title)
+        new_task = Task(
+            title=title,
+            priority=priority
+        )
+
         db.session.add(new_task)
         db.session.commit()
 
     return redirect("/")
+
 
 # Complete a task
 @app.route("/complete-task/<int:task_id>", methods=["POST"])

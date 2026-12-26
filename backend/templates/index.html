@@ -13,33 +13,45 @@
 
     <h2>My Tasks</h2>
 
-    <form action="/add-task" method="POST">
-        <input
-            type="text"
-            name="title"
-            placeholder="Enter your task"
-            required
-        >
-        <button type="submit">Add Task</button>
-    </form>
+    
+<form action="/add-task" method="POST">
+    <input
+        type="text"
+        name="title"
+        placeholder="Enter your task"
+        required
+    >
+
+    <select name="priority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="High">High Priority</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+</form>
 
     <h3>Your Task List</h3>
 
     <ul>
         {% for task in tasks %}
-            <li>
-                {{ task.title }} - {{ task.status }}
+            <li style="margin-bottom: 15px;">
+                {{ task.title }} - {{ task.status }} - {{ task.priority }} Priority
 
-                {% if task.status == "Pending" %}
-                    <form action="/complete-task/{{ task.id }}" method="POST">
-                        <button type="submit">Complete</button>
+                
+                <div style="display: flex; gap: 8px; align-items: center;">
+
+                    {% if task.status == "Pending" %}
+                        <form action="/complete-task/{{ task.id }}" method="POST">
+                            <button type="submit">Complete</button>
+                        </form>
+                    {% endif %}
+
+                    <form action="/delete-task/{{ task.id }}" method="POST">
+                        <button type="submit">Delete</button>
                     </form>
-                {% endif %}
 
-            <form action="/delete-task/{{ task.id }}" method="POST">
-                <button type="submit">Delete</button>
-            </form> 
-
+                </div>
             </li>
         {% else %}
             <li>No tasks yet. Add your first task!</li>
