@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS - My Tasks</title>
+</head>
+<body>
+
+    <h1>Welcome to LifeOS! 🌱</h1>
+    <p>Your personal productivity hub.</p>
+
+    <h2>My Tasks</h2>
+
+    <form action="/add-task" method="POST">
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter your task"
+            required
+        >
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h3>Your Task List</h3>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task.title }} - {{ task.status }}
+
+                {% if task.status == "Pending" %}
+                    <form action="/complete-task/{{ task.id }}" method="POST">
+                        <button type="submit">Complete</button>
+                    </form>
+                {% endif %}
+
+            <form action="/delete-task/{{ task.id }}" method="POST">
+                <button type="submit">Delete</button>
+            </form> 
+
+            </li>
+        {% else %}
+            <li>No tasks yet. Add your first task!</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
